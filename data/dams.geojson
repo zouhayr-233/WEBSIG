@@ -1,0 +1,62 @@
+{
+  "type": "FeatureCollection",
+  "name": "Barrages et réservoirs — Région Rabat-Salé-Kénitra",
+  "crs": {
+    "type": "name",
+    "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Barrage Sidi Mohamed Ben Abdellah",
+        "abbr": "SMBA",
+        "feature_type": "dam_point",
+        "river": "Oued Bou Regreg",
+        "capacity_Mm3": 730,
+        "height_m": 68,
+        "crest_length_m": 550,
+        "year_built": 1974,
+        "current_level_pct": 68,
+        "surface_km2": 38,
+        "dam_type": "Barrage en remblai",
+        "usage": "Alimentation en eau potable · Irrigation",
+        "operator": "ONEE / ABHBC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-6.608, 33.728]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Réservoir SMBA",
+        "feature_type": "reservoir_polygon",
+        "surface_km2": 38,
+        "volume_Mm3": 730,
+        "dam_ref": "SMBA"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-6.608, 33.728],
+          [-6.594, 33.720],
+          [-6.578, 33.715],
+          [-6.562, 33.712],
+          [-6.550, 33.715],
+          [-6.538, 33.720],
+          [-6.530, 33.728],
+          [-6.535, 33.738],
+          [-6.548, 33.745],
+          [-6.560, 33.750],
+          [-6.575, 33.752],
+          [-6.590, 33.748],
+          [-6.602, 33.742],
+          [-6.610, 33.736],
+          [-6.608, 33.728]
+        ]]
+      }
+    }
+  ]
+}

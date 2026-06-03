@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebSIG — Ressources en Eau &amp; Risques d'Inondation | Rabat-Salé-Kénitra</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <!-- Leaflet Draw -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"/>
+  <!-- Leaflet MiniMap -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.min.css"/>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- App CSS -->
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════ LOADING OVERLAY ═══════════════════════ -->
+<div id="loading-overlay">
+  <div class="spinner-container">
+    <div class="spinner-ring"></div>
+    <div class="spinner-logo"><i class="fas fa-water"></i></div>
+    <p class="spinner-text">Chargement WebSIG Hydrologique…</p>
+    <p class="spinner-sub">Rabat-Salé-Kénitra · Maroc</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ TOP TOOLBAR ═══════════════════════════ -->
+<div id="top-toolbar">
+  <div class="tb-left">
+    <button id="sidebar-toggle-btn" class="tb-btn" title="Afficher / masquer le panneau">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="app-brand">
+      <span class="brand-icon"><i class="fas fa-globe-africa"></i></span>
+      <div class="brand-text">
+        <span class="brand-name">WebSIG Hydrologique</span>
+        <span class="brand-sub">Rabat-Salé-Kénitra</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tb-center">
+    <div id="coord-display">
+      <i class="fas fa-crosshairs"></i>
+      <span id="coord-lat">Lat: ——</span>
+      <span class="coord-sep">|</span>
+      <span id="coord-lng">Lng: ——</span>
+    </div>
+  </div>
+
+  <div class="tb-right">
+    <button id="btn-measure-dist" class="tb-btn tb-labeled" title="Mesurer une distance">
+      <i class="fas fa-ruler"></i><span>Distance</span>
+    </button>
+    <button id="btn-measure-area" class="tb-btn tb-labeled" title="Mesurer une superficie">
+      <i class="fas fa-vector-square"></i><span>Surface</span>
+    </button>
+    <button id="btn-clear-measure" class="tb-btn tb-labeled hidden" title="Effacer les mesures">
+      <i class="fas fa-trash-alt"></i><span>Effacer</span>
+    </button>
+    <div class="tb-divider"></div>
+    <button id="btn-export" class="tb-btn tb-labeled" title="Exporter la carte en PNG">
+      <i class="fas fa-download"></i><span>Export PNG</span>
+    </button>
+    <button id="btn-stats-toggle" class="tb-btn tb-labeled" title="Tableau de bord statistique">
+      <i class="fas fa-chart-bar"></i><span>Stats</span>
+    </button>
+    <button id="mobile-menu-btn" class="tb-btn mobile-only">
+      <i class="fas fa-ellipsis-v"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MAIN WRAPPER ══════════════════════════ -->
+<div id="main-wrapper">
+
+  <!-- ────── LEFT SIDEBAR ────── -->
+  <aside id="sidebar">
+    <!-- Header -->
+    <div class="sb-header">
+      <div class="sb-logo">
+        <div class="sb-logo-icon"><i class="fas fa-water"></i></div>
+        <div class="sb-logo-text">
+          <h1>WebSIG</h1>
+          <p>Hydrologie &amp; Risques</p>
+        </div>
+      </div>
+      <div class="sb-badges">
+        <span class="badge badge-pfe">PFE 2024–2025</span>
+        <span class="badge badge-region">RSK · Maroc</span>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="sb-section">
+      <div class="sb-search">
+        <i class="fas fa-search sb-search-ico"></i>
+        <input id="search-input" type="text" placeholder="Rechercher une localité…"/>
+        <button id="search-btn" title="Rechercher"><i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <!-- Base layers -->
+    <div class="sb-section">
+      <div class="sb-section-header">
+        <i class="fas fa-map"></i><h3>Fond de carte</h3>
+      </div>
+      <div class="base-layer-group">
+        <label class="base-radio">
+          <input type="radio" name="base-layer" value="osm" checked/>
+          <span class="radio-custom"></span>
+          <i class="fas fa-map-marked-alt" style="color:#90e0ef;"></i>
+          OpenStreetMap
+        </label>
+        <label class="base-radio">
+          <input type="radio" name="base-layer" value="satellite"/>
+          <span class="radio-custom"></span>
+          <i class="fas fa-satellite" style="color:#caf0f8;"></i>
+          Satellite (Esri)
+        </label>
+        <label class="base-radio">
+          <input type="radio" name="base-layer" value="terrain"/>
+          <span class="radio-custom"></span>
+          <i class="fas fa-mountain" style="color:#ade8f4;"></i>
+          Relief (Esri)
+        </label>
+      </div>
+    </div>
+
+    <!-- Overlay Layers -->
+    <div class="sb-section">
+      <div class="sb-section-header">
+        <i class="fas fa-layer-group"></i><h3>Couches thématiques</h3>
+      </div>
+
+      <div class="layer-group">
+        <div class="layer-group-title">
+          <i class="fas fa-tint"></i> Ressources en eau
+        </div>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-rivers" checked/>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="layer-label">
+            <span class="layer-dot" style="background:#1e90ff;"></span>Cours d'eau
+          </span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-dams" checked/>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="layer-label">
+            <span class="layer-dot" style="background:#00b4d8;"></span>Barrages &amp; réservoirs
+          </span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-rain-stations" checked/>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="layer-label">
+            <span class="layer-dot" style="background:#48cae4;"></span>Stations pluviométriques
+          </span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-watersheds" checked/>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="layer-label">
+            <span class="layer-dot" style="background:#0077b6; border:none; outline:2px solid #0077b6; background:transparent;"></span>Bassins versants
+          </span>
+        </label>
+      </div>
+
+      <div class="layer-group">
+        <div class="layer-group-title">
+          <i class="fas fa-exclamation-triangle"></i> Zones à risque d'inondation
+        </div>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-flood-high" checked/>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="layer-label">
+            <span class="layer-dot" style="background:#e63946;"></span>Risque élevé
+          </span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-flood-medium" checked/>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="layer-label">
+            <span class="layer-dot" style="background:#f4a261;"></span>Risque moyen
+          </span>
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="toggle-flood-low" checked/>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="layer-label">
+            <span class="layer-dot" style="background:#2a9d8f;"></span>Risque faible
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="sb-section">
+      <div class="sb-section-header">
+        <i class="fas fa-palette"></i><h3>Légende</h3>
+      </div>
+      <div class="legend-wrap">
+        <div class="legend-cat">Aléa inondation</div>
+        <div class="legend-row">
+          <div class="leg-swatch" style="background:#e63946;opacity:.75;"></div>
+          <span>Risque élevé (H &ge; 2 m)</span>
+        </div>
+        <div class="legend-row">
+          <div class="leg-swatch" style="background:#f4a261;opacity:.75;"></div>
+          <span>Risque moyen (0,5–2 m)</span>
+        </div>
+        <div class="legend-row">
+          <div class="leg-swatch" style="background:#2a9d8f;opacity:.75;"></div>
+          <span>Risque faible (&lt; 0,5 m)</span>
+        </div>
+        <div class="legend-hr"></div>
+        <div class="legend-cat">Hydrographie</div>
+        <div class="legend-row">
+          <div class="leg-line" style="background:#1e90ff;"></div>
+          <span>Cours d'eau permanent</span>
+        </div>
+        <div class="legend-row">
+          <div class="leg-swatch" style="background:rgba(0,119,182,0.15);border:2px solid #0077b6;"></div>
+          <span>Bassin versant</span>
+        </div>
+        <div class="legend-hr"></div>
+        <div class="legend-cat">Infrastructures</div>
+        <div class="legend-row">
+          <div class="leg-icon" style="background:#00b4d8;"><i class="fas fa-tint"></i></div>
+          <span>Barrage / Réservoir</span>
+        </div>
+        <div class="legend-row">
+          <div class="leg-icon" style="background:#48cae4;"><i class="fas fa-cloud-rain"></i></div>
+          <span>Station pluviométrique</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar footer -->
+    <div class="sb-footer">
+      <p><i class="fas fa-university"></i> Université Ibn Tofail, Kénitra</p>
+      <p><i class="fas fa-map-marker-alt"></i> Région Rabat-Salé-Kénitra</p>
+      <p><i class="fas fa-calendar-alt"></i> 2024–2025</p>
+    </div>
+  </aside>
+
+  <!-- ────── MAP ────── -->
+  <div id="map-wrapper">
+    <div id="map"></div>
+    <!-- North Arrow -->
+    <div id="north-arrow" title="Nord géographique">
+      <div class="na-n">N</div>
+      <div class="na-arrow">▲</div>
+      <div class="na-s">S</div>
+    </div>
+    <!-- Measure result tooltip -->
+    <div id="measure-toast" class="measure-toast hidden">
+      <i class="fas fa-ruler-combined"></i>
+      <span id="measure-toast-val"></span>
+      <button id="measure-toast-close"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+  <!-- ────── RIGHT STATS PANEL ────── -->
+  <div id="stats-panel" class="hidden">
+    <div class="sp-header">
+      <h3><i class="fas fa-chart-bar"></i> Tableau de bord</h3>
+      <button id="sp-close-btn" title="Fermer"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- KPI cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:linear-gradient(135deg,#1e90ff,#00b4d8);">
+          <i class="fas fa-water"></i>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-val">2</div>
+          <div class="kpi-lbl">Cours d'eau</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:linear-gradient(135deg,#00b4d8,#0077b6);">
+          <i class="fas fa-tint"></i>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-val">730</div>
+          <div class="kpi-lbl">Capacité (Mm³)</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:linear-gradient(135deg,#e63946,#f4a261);">
+          <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-val">847</div>
+          <div class="kpi-lbl">Zones risque (km²)</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background:linear-gradient(135deg,#2a9d8f,#48cae4);">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-val">124K</div>
+          <div class="kpi-lbl">Population exposée</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="chart-block">
+      <div class="chart-label"><i class="fas fa-cloud-rain"></i> Précipitations mensuelles moyennes (mm)</div>
+      <canvas id="chart-rainfall" height="160"></canvas>
+    </div>
+    <div class="chart-block">
+      <div class="chart-label"><i class="fas fa-chart-pie"></i> Distribution des zones à risque (%)</div>
+      <canvas id="chart-risk" height="160"></canvas>
+    </div>
+    <div class="chart-block">
+      <div class="chart-label"><i class="fas fa-chart-line"></i> Niveau barrage SMBA — 2024 (%)</div>
+      <canvas id="chart-level" height="140"></canvas>
+    </div>
+  </div>
+
+</div><!-- /main-wrapper -->
+
+<!-- ════════════════ SCRIPTS ════════════════ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/map.js"></script>
+<script src="js/layers.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>

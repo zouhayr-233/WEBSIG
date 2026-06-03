@@ -1,0 +1,108 @@
+{
+  "type": "FeatureCollection",
+  "name": "Bassins versants — Région Rabat-Salé-Kénitra",
+  "crs": {
+    "type": "name",
+    "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bassin versant de l'Oued Bou Regreg",
+        "main_river": "Oued Bou Regreg",
+        "area_km2": 9600,
+        "perimeter_km": 580,
+        "avg_rainfall_mm": 420,
+        "runoff_coefficient": 0.32,
+        "altitude_max_m": 1624,
+        "altitude_mean_m": 542,
+        "compactness_index": 1.65,
+        "major_tributaries": "Oued Grou, Oued Korifla, Oued Akreuch",
+        "municipalities": "Rabat, Salé, Khémisset, Rommani, Maaziz",
+        "management_agency": "ABH Bou Regreg et Chaouia"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-6.862, 34.055],
+          [-6.720, 34.115],
+          [-6.560, 34.062],
+          [-6.420, 33.985],
+          [-6.285, 33.915],
+          [-6.115, 33.798],
+          [-5.965, 33.682],
+          [-5.820, 33.625],
+          [-5.680, 33.598],
+          [-5.562, 33.608],
+          [-5.498, 33.648],
+          [-5.512, 33.722],
+          [-5.555, 33.800],
+          [-5.628, 33.895],
+          [-5.738, 33.972],
+          [-5.862, 34.022],
+          [-6.002, 34.062],
+          [-6.135, 34.048],
+          [-6.258, 34.005],
+          [-6.378, 33.968],
+          [-6.488, 33.945],
+          [-6.588, 33.915],
+          [-6.658, 33.852],
+          [-6.698, 33.775],
+          [-6.718, 33.705],
+          [-6.752, 33.655],
+          [-6.818, 33.642],
+          [-6.868, 33.665],
+          [-6.885, 33.728],
+          [-6.878, 33.818],
+          [-6.858, 33.922],
+          [-6.862, 34.055]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bassin versant de l'Oued Sebou (aval — région RSK)",
+        "main_river": "Oued Sebou",
+        "area_km2": 40000,
+        "perimeter_km": 1250,
+        "avg_rainfall_mm": 480,
+        "runoff_coefficient": 0.28,
+        "altitude_max_m": 2456,
+        "altitude_mean_m": 680,
+        "compactness_index": 1.75,
+        "major_tributaries": "Oued Inaouène, Oued Beht, Oued Ouergha",
+        "municipalities": "Kénitra, Sidi Kacem, Sidi Slimane, Mechra Bel Ksiri",
+        "management_agency": "ABH Sebou"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-6.658, 34.355],
+          [-6.418, 34.368],
+          [-6.178, 34.325],
+          [-5.938, 34.222],
+          [-5.682, 34.135],
+          [-5.445, 34.075],
+          [-5.218, 34.025],
+          [-5.028, 34.052],
+          [-4.935, 34.158],
+          [-4.892, 34.292],
+          [-4.928, 34.425],
+          [-5.078, 34.522],
+          [-5.268, 34.595],
+          [-5.488, 34.625],
+          [-5.718, 34.618],
+          [-5.938, 34.582],
+          [-6.128, 34.535],
+          [-6.308, 34.498],
+          [-6.458, 34.472],
+          [-6.578, 34.445],
+          [-6.658, 34.410],
+          [-6.658, 34.355]
+        ]]
+      }
+    }
+  ]
+}

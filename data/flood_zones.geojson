@@ -1,0 +1,192 @@
+{
+  "type": "FeatureCollection",
+  "name": "Zones à risque d'inondation — Région Rabat-Salé-Kénitra",
+  "crs": {
+    "type": "name",
+    "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "risk_level": "Élevé",
+        "risk_code": "high",
+        "zone_name": "Plaine inondable Bou Regreg — Salé",
+        "area_km2": 48.6,
+        "population_exposed": 42000,
+        "flood_depth_m": "≥ 2",
+        "velocity_ms": "> 1.5",
+        "last_flood_year": 2022,
+        "last_flood_damage_MDH": 145,
+        "recurrence_yr": 10,
+        "source_data": "ABH Bou Regreg 2023",
+        "mitigation_measures": "Digue de protection Salé, système d'alerte précoce, plan ORSEC",
+        "vulnerable_infra": "Route nationale N1, Pont Moulay El Hassan, zone industrielle"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-6.853, 34.027],
+          [-6.838, 34.018],
+          [-6.820, 34.015],
+          [-6.805, 34.022],
+          [-6.798, 34.038],
+          [-6.802, 34.055],
+          [-6.818, 34.065],
+          [-6.838, 34.068],
+          [-6.852, 34.058],
+          [-6.858, 34.043],
+          [-6.853, 34.027]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "risk_level": "Élevé",
+        "risk_code": "high",
+        "zone_name": "Plaine inondable Sebou — Kénitra Nord",
+        "area_km2": 62.4,
+        "population_exposed": 55000,
+        "flood_depth_m": "≥ 2",
+        "velocity_ms": "> 1.2",
+        "last_flood_year": 2021,
+        "last_flood_damage_MDH": 210,
+        "recurrence_yr": 10,
+        "source_data": "ABH Sebou 2023",
+        "mitigation_measures": "Remblais routiers, canaux de drainage, évacuations préventives",
+        "vulnerable_infra": "Quartier Saknia, zone franche Kénitra, voie ferrée Rabat-Tanger"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-6.625, 34.232],
+          [-6.602, 34.225],
+          [-6.580, 34.225],
+          [-6.562, 34.235],
+          [-6.558, 34.250],
+          [-6.565, 34.268],
+          [-6.582, 34.280],
+          [-6.602, 34.285],
+          [-6.622, 34.278],
+          [-6.635, 34.262],
+          [-6.635, 34.245],
+          [-6.625, 34.232]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "risk_level": "Moyen",
+        "risk_code": "medium",
+        "zone_name": "Vallée Bou Regreg — tronçon moyen",
+        "area_km2": 124.8,
+        "population_exposed": 18500,
+        "flood_depth_m": "0,5 – 2",
+        "velocity_ms": "0.5 – 1.5",
+        "last_flood_year": 2018,
+        "last_flood_damage_MDH": 48,
+        "recurrence_yr": 25,
+        "source_data": "ABH Bou Regreg 2023",
+        "mitigation_measures": "Aménagement du lit mineur, reboisement des berges, règlement d'urbanisme",
+        "vulnerable_infra": "Terres agricoles, prise d'eau ONEE, route provinciale R322"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-6.752, 33.880],
+          [-6.718, 33.862],
+          [-6.688, 33.858],
+          [-6.660, 33.865],
+          [-6.645, 33.885],
+          [-6.648, 33.912],
+          [-6.662, 33.935],
+          [-6.685, 33.948],
+          [-6.712, 33.952],
+          [-6.738, 33.945],
+          [-6.758, 33.928],
+          [-6.765, 33.908],
+          [-6.758, 33.890],
+          [-6.752, 33.880]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "risk_level": "Moyen",
+        "risk_code": "medium",
+        "zone_name": "Plaine du Sebou — amont Kénitra",
+        "area_km2": 88.2,
+        "population_exposed": 8200,
+        "flood_depth_m": "0,5 – 2",
+        "velocity_ms": "0.5 – 1.2",
+        "last_flood_year": 2020,
+        "last_flood_damage_MDH": 32,
+        "recurrence_yr": 20,
+        "source_data": "ABH Sebou 2023",
+        "mitigation_measures": "Curage du lit, protection des berges, zones tampon agricoles",
+        "vulnerable_infra": "Périmètre irrigué, douar Mechra Bel Ksiri, piste rurale"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-6.662, 34.200],
+          [-6.628, 34.188],
+          [-6.598, 34.185],
+          [-6.565, 34.190],
+          [-6.548, 34.208],
+          [-6.545, 34.228],
+          [-6.555, 34.242],
+          [-6.572, 34.252],
+          [-6.595, 34.255],
+          [-6.622, 34.248],
+          [-6.645, 34.232],
+          [-6.655, 34.215],
+          [-6.662, 34.200]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "risk_level": "Faible",
+        "risk_code": "low",
+        "zone_name": "Bassin amont Bou Regreg — retenue SMBA",
+        "area_km2": 523.0,
+        "population_exposed": 1200,
+        "flood_depth_m": "< 0,5",
+        "velocity_ms": "< 0.5",
+        "last_flood_year": 2010,
+        "last_flood_damage_MDH": 8,
+        "recurrence_yr": 100,
+        "source_data": "ABH Bou Regreg 2023",
+        "mitigation_measures": "Surveillance hydrologique, cartographie des zones humides, restrictions de construction",
+        "vulnerable_infra": "Forêts domaniales, douars isolés, routes pistes"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-6.658, 33.692],
+          [-6.628, 33.680],
+          [-6.598, 33.672],
+          [-6.568, 33.668],
+          [-6.542, 33.672],
+          [-6.522, 33.685],
+          [-6.515, 33.705],
+          [-6.520, 33.728],
+          [-6.535, 33.750],
+          [-6.555, 33.768],
+          [-6.578, 33.778],
+          [-6.605, 33.780],
+          [-6.630, 33.772],
+          [-6.650, 33.758],
+          [-6.662, 33.738],
+          [-6.665, 33.715],
+          [-6.658, 33.692]
+        ]]
+      }
+    }
+  ]
+}
